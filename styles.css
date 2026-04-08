@@ -1,0 +1,555 @@
+/* Variables de tema oscuro premium */
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --success: #10b981;
+    --border: #334155;
+    --font-main: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   Banner de Alerta (Somnolencia Detectada)
+   ========================================= */
+#alert-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(239, 68, 68, 0.95);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* Animación pulsante suave pero llamativa */
+    animation: flash 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    backdrop-filter: blur(8px);
+}
+
+#alert-banner.hidden {
+    display: none !important;
+}
+
+@keyframes flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; background-color: rgba(185, 28, 28, 0.95); }
+}
+
+.alert-content {
+    background: #ffffff;
+    color: var(--danger);
+    padding: 3rem 4rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    transform: scale(1);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.alert-icon {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 1rem;
+    animation: shake 0.6s ease-in-out infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px) rotate(-5deg); }
+    75% { transform: translateX(10px) rotate(5deg); }
+}
+
+.alert-content h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.alert-content p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* =========================================
+   Dashboard y Tipografía
+   ========================================= */
+.dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+    width: 100%;
+}
+
+header {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.logo .dot {
+    width: 14px;
+    height: 14px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+    animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+    0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+}
+
+header h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 900px) {
+    .grid-container {
+        grid-template-columns: 3fr 2fr;
+    }
+}
+
+/* =========================================
+   Tarjetas (Cards)
+   ========================================= */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-header h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background-color: var(--border);
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+}
+
+.badge.active { background-color: rgba(16, 185, 129, 0.2); color: var(--success); }
+.badge.info { background-color: rgba(59, 130, 246, 0.2); color: var(--accent); }
+
+/* =========================================
+   Contenedor de Cámara y Video
+   ========================================= */
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    background-color: #000;
+    border-radius: 1rem;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+.video-container canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Espejo si tmImage.Webcam flip=true no lo hace en css, pero lo hace en JS, asique quitamos esto si interfiere. Lo dejaremos por si acaso pero TM lo maneja */
+}
+
+.overlay-message {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    color: var(--text-secondary);
+    z-index: 10;
+    text-align: center;
+    padding: 2rem;
+}
+
+.spinner {
+    width: 45px;
+    height: 45px;
+    border: 4px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* =========================================
+   Efectos Sci-Fi: Scanner y HUD
+   ========================================= */
+.scanner-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent);
+    box-shadow: 0 0 20px 2px var(--accent);
+    animation: scan 3s ease-in-out infinite;
+    z-index: 20;
+    opacity: 0.7;
+}
+
+.scanner-line.warning {
+    background: var(--danger);
+    box-shadow: 0 0 20px 5px var(--danger);
+    animation: scan-fast 0.8s ease-in-out infinite;
+    opacity: 0.9;
+}
+
+@keyframes scan {
+    0% { top: 5%; opacity: 0; }
+    10% { opacity: 0.7; }
+    50% { top: 95%; }
+    90% { opacity: 0.7; }
+    100% { top: 5%; opacity: 0; }
+}
+
+@keyframes scan-fast {
+    0% { top: 10%; opacity: 0.5; }
+    50% { top: 90%; opacity: 1; }
+    100% { top: 10%; opacity: 0.5; }
+}
+
+.hud-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 15;
+    padding: 20px;
+}
+
+.hud-overlay .corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255,255,255,0.15);
+    transition: all 0.3s ease;
+}
+
+.hud-overlay.active .corner {
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 0 0 10px rgba(59,130,246,0.3) inset;
+}
+
+.hud-overlay.danger .corner {
+    border-color: rgba(239, 68, 68, 0.8);
+    box-shadow: 0 0 15px rgba(239,68,68,0.5) inset;
+}
+
+.corner.top-left { top: 15px; left: 15px; border-right: none; border-bottom: none; border-top-left-radius: 8px;}
+.corner.top-right { top: 15px; right: 15px; border-left: none; border-bottom: none; border-top-right-radius: 8px;}
+.corner.bottom-left { bottom: 15px; left: 15px; border-right: none; border-top: none; border-bottom-left-radius: 8px;}
+.corner.bottom-right { bottom: 15px; right: 15px; border-left: none; border-top: none; border-bottom-right-radius: 8px;}
+
+/* =========================================
+   Indicador de Estado Principal
+   ========================================= */
+.state-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background-color: var(--bg-dark);
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+    border: 2px solid var(--border);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.state-indicator.safe {
+    border-color: var(--success);
+    background-color: rgba(16, 185, 129, 0.05);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+}
+
+.state-indicator.danger {
+    border-color: var(--danger);
+    background-color: rgba(239, 68, 68, 0.05);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.15);
+}
+
+.state-indicator .icon {
+    font-size: 3.5rem;
+    margin-bottom: 0.75rem;
+    transition: transform 0.3s;
+}
+
+.state-indicator.danger .icon {
+    animation: shake 0.5s infinite;
+}
+
+.state-indicator h4 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.safe h4 { color: var(--success); }
+.danger h4 { color: var(--danger); }
+
+/* =========================================
+   Barras de Probabilidad
+   ========================================= */
+.predictions-wrapper h4 {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+
+.placeholder-text {
+    color: var(--text-secondary);
+    font-style: italic;
+    font-size: 0.95rem;
+}
+
+.prediction-item {
+    margin-bottom: 1.5rem;
+}
+
+.prediction-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.progress-container {
+    height: 14px;
+    background-color: var(--bg-dark);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background-color: var(--accent); /* Por defecto */
+    border-radius: 999px;
+    transition: width 0.3s ease-out, background-color 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto de brillo en la barra */
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.progress-bar.success { background-color: var(--success); }
+.progress-bar.danger { background-color: var(--danger); }
+.progress-bar.warning { background-color: var(--warning); }
+
+/* =========================================
+   Botones y Controles
+   ========================================= */
+.controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.btn {
+    padding: 0.85rem 2.5rem;
+    border: none;
+    border-radius: 0.75rem;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn.primary {
+    background-color: var(--accent);
+    color: white;
+}
+
+.btn.primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+}
+
+.btn.primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn.secondary {
+    background-color: transparent;
+    color: var(--danger);
+    border: 2px solid var(--danger);
+}
+
+.btn.secondary:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   Ajustes y Utilidades
+   ========================================= */
+.settings-box {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.settings-box h4 {
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.threshold-badge {
+    background: var(--bg-dark);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    height: 6px;
+    border-radius: 3px;
+    background: var(--bg-dark);
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.hidden { display: none !important; }
+
+.error-box {
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}

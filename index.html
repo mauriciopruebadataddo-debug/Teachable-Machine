@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detector de Somnolencia AI</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- TensorFlow.js y Teachable Machine Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+    <!-- Banner de Alerta Crítica (Oculto por defecto) -->
+    <div id="alert-banner" class="hidden">
+        <div class="alert-content">
+            <span class="alert-icon">⚠️</span>
+            <h1>¡PELIGRO! SOMNOLENCIA DETECTADA</h1>
+            <p>Por favor, detén el vehículo o toma un descanso de inmediato.</p>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <header>
+            <div class="logo">
+                <span class="dot"></span>
+                <h2>SafeDrive AI</h2>
+            </div>
+            <p class="subtitle">Monitoreo del estado del conductor en tiempo real impulsado por IA</p>
+        </header>
+
+        <main class="grid-container">
+            <!-- Sección de cámara y visualización -->
+            <section class="camera-section card">
+                <div class="section-header">
+                    <h3>Cámara de Monitoreo</h3>
+                    <span id="camera-status" class="badge">Inactivo</span>
+                </div>
+                
+                <div class="video-container" id="webcam-container">
+                    <div id="init-message" class="overlay-message hidden">
+                        <div class="spinner"></div>
+                        <p>Cargando modelo AI y solicitando permisos de cámara...</p>
+                    </div>
+                    
+                    <!-- Elementos de HUD y Escáner visual -->
+                    <div class="scanner-line hidden" id="scanner"></div>
+                    <div class="hud-overlay hidden" id="hud">
+                        <div class="corner top-left"></div>
+                        <div class="corner top-right"></div>
+                        <div class="corner bottom-left"></div>
+                        <div class="corner bottom-right"></div>
+                    </div>
+                </div>
+                
+                <!-- Mensaje de error (permisos rechazados, etc.) -->
+                <div id="error-message" class="error-box hidden">
+                    <p>❌ No se pudo acceder a la cámara. Asegúrate de otorgar los permisos en tu navegador.</p>
+                </div>
+                
+                <div class="controls">
+                    <button id="start-btn" class="btn primary" onclick="startSystem()">Activar Sistema</button>
+                    <button id="stop-btn" class="btn secondary hidden" onclick="stopSystem()">Detener</button>
+                </div>
+            </section>
+
+            <!-- Sección de análisis y probabilidades -->
+            <section class="analysis-section card">
+                <div class="section-header">
+                    <h3>Análisis de Estado</h3>
+                    <span class="badge info">Tiempo Real</span>
+                </div>
+                
+                <div class="state-indicator" id="state-indicator">
+                    <div class="icon" id="state-icon">🛑</div>
+                    <h4 id="state-text">Sistema Apagado</h4>
+                </div>
+                
+                <div class="predictions-wrapper">
+                    <h4>Probabilidad (Niveles de Confianza)</h4>
+                    <div id="label-container" class="predictions-list">
+                        <p class="placeholder-text">Inicia el sistema para ver los datos...</p>
+                    </div>
+                </div>
+                
+                <div class="settings-box">
+                    <h4>Ajustes de Alerta</h4>
+                    <div class="setting-row">
+                        <label for="threshold">Sensibilidad (Umbral de activación):</label>
+                        <span id="threshold-val" class="threshold-badge">80%</span>
+                    </div>
+                    <input type="range" id="threshold" min="50" max="99" value="80">
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
